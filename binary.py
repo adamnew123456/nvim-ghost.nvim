@@ -43,7 +43,12 @@ SUPER_QUIET: bool = envbool("NVIM_GHOST_SUPER_QUIET")
 LOGGING_ENABLED: bool = envbool("NVIM_GHOST_LOGGING_ENABLED")
 VERBOSE_LOGGING: bool = envbool("NVIM_GHOST_VERBOSE_LOGGING")
 
-FOCUSED_NVIM_ADDRESS = os.environ.get("NVIM_LISTEN_ADDRESS", None)
+# Prefer $NVIM to $NVIM_LISTEN_ADDRESS, $NVIM_LISTEN_ADDRESS is only set in
+# older versions: https://neovim.io/doc/user/deprecated.html#_environment-variables
+FOCUSED_NVIM_ADDRESS = os.environ.get("NVIM")
+if FOCUSED_NVIM_ADDRESS is None:
+    FOCUSED_NVIM_ADDRESS = os.environ.get("NVIM_LISTEN_ADDRESS", None)
+
 NVIM_ADDRESSES = [FOCUSED_NVIM_ADDRESS] if FOCUSED_NVIM_ADDRESS is not None else []
 
 SERVER_PORT: str = os.environ.get("GHOSTTEXT_SERVER_PORT", "4001")
